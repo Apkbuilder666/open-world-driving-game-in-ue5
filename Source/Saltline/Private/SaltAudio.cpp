@@ -130,7 +130,7 @@ public:
 #else
 using FSaltEngineNode = TNodeFacade<FSaltEngineOperator>;
 #endif
-METASOUND_REGISTER_NODE(FSaltEngineNode)
+METASOUND_REGISTER_NODE(FSaltEngineNode);
 }
 #undef LOCTEXT_NAMESPACE
 
