@@ -1,0 +1,88 @@
+{
+ "id": "brannock_tor",
+ "maker": "Brannock",
+ "name": "Tor",
+ "class": "Truck",
+ "price": 38000,
+ "blurb": "Full-size pickup. Gravel is a road, hills are a suggestion.",
+ "drive": "AWD",
+ "mass": 2250,
+ "length": 5.55,
+ "width": 2.02,
+ "height": 1.88,
+ "wheelbase": 3.45,
+ "track": 1.7,
+ "cgHeight": 0.72,
+ "frontWeight": 0.57,
+ "wheelRadius": 0.405,
+ "wheelWidth": 0.275,
+ "dragCd": 0.46,
+ "frontalArea": 3.45,
+ "downforceCl": 0.0,
+ "torque": [
+  [
+   0,
+   354.0
+  ],
+  [
+   1044,
+   472.0
+  ],
+  [
+   2030,
+   560.5
+  ],
+  [
+   3016,
+   590
+  ],
+  [
+   4060,
+   578.2
+  ],
+  [
+   4930,
+   519.2
+  ],
+  [
+   5800,
+   436.6
+  ]
+ ],
+ "redlineRpm": 5800,
+ "idleRpm": 850,
+ "launchRpm": 2000,
+ "engineInertia": 0.26,
+ "cylinders": 8,
+ "electric": false,
+ "shiftUpRpm": 5568,
+ "shiftDownRpm": 2088,
+ "shiftTime": 0.24,
+ "driveEfficiency": 0.88,
+ "gears": [
+  4.2,
+  2.55,
+  1.75,
+  1.3,
+  1.0,
+  0.78
+ ],
+ "finalDrive": 3.25,
+ "reverseRatio": 3.9899999999999998,
+ "tyreMu": 0.96,
+ "brakeTorque": 12200,
+ "brakeFrontBias": 0.66,
+ "handbrakeTorque": 3200,
+ "springRate": 68000,
+ "dampingRatio": 0.5,
+ "antiRoll": 0.4,
+ "suspensionTravel": 0.17,
+ "maxSteerDeg": 36,
+ "target": {
+  "zeroTo100": 6.7,
+  "brake100": 43.0,
+  "topSpeed": 205,
+  "lateralG": 0.8
+ },
+ "rearSplit": 0.6
+}

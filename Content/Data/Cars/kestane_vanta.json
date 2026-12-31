@@ -1,0 +1,91 @@
+{
+ "id": "kestane_vanta",
+ "maker": "Kestane",
+ "name": "Vanta",
+ "class": "Sport",
+ "price": 0,
+ "blurb": "Front-engined coupe. Balanced, honest, quick everywhere.",
+ "drive": "RWD",
+ "mass": 1480,
+ "length": 4.46,
+ "width": 1.88,
+ "height": 1.32,
+ "wheelbase": 2.62,
+ "track": 1.6,
+ "cgHeight": 0.48,
+ "frontWeight": 0.51,
+ "wheelRadius": 0.345,
+ "wheelWidth": 0.265,
+ "dragCd": 0.31,
+ "frontalArea": 2.12,
+ "downforceCl": 0.22,
+ "torque": [
+  [
+   0,
+   218.0
+  ],
+  [
+   1260,
+   337.9
+  ],
+  [
+   1960,
+   512.3
+  ],
+  [
+   2660,
+   545
+  ],
+  [
+   4340,
+   545
+  ],
+  [
+   5460,
+   490.5
+  ],
+  [
+   6440,
+   403.3
+  ],
+  [
+   7000,
+   337.9
+  ]
+ ],
+ "redlineRpm": 7000,
+ "idleRpm": 850,
+ "launchRpm": 2600,
+ "engineInertia": 0.16,
+ "cylinders": 6,
+ "electric": false,
+ "shiftUpRpm": 6720,
+ "shiftDownRpm": 2520,
+ "shiftTime": 0.18,
+ "driveEfficiency": 0.88,
+ "gears": [
+  3.6,
+  2.25,
+  1.62,
+  1.25,
+  1.0,
+  0.8
+ ],
+ "finalDrive": 3.3,
+ "reverseRatio": 3.42,
+ "tyreMu": 1.16,
+ "brakeTorque": 9800,
+ "brakeFrontBias": 0.66,
+ "handbrakeTorque": 3200,
+ "springRate": 52000,
+ "dampingRatio": 0.5,
+ "antiRoll": 0.3,
+ "suspensionTravel": 0.1,
+ "maxSteerDeg": 35,
+ "target": {
+  "zeroTo100": 4.4,
+  "brake100": 34.5,
+  "topSpeed": 285,
+  "lateralG": 1.05
+ }
+}

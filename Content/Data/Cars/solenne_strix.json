@@ -1,0 +1,89 @@
+{
+ "id": "solenne_strix",
+ "maker": "Solenne",
+ "name": "Strix",
+ "class": "Hyper",
+ "price": 240000,
+ "blurb": "Mid-engined, all-wheel drive, slightly unreasonable.",
+ "drive": "AWD",
+ "mass": 1420,
+ "length": 4.58,
+ "width": 2.02,
+ "height": 1.15,
+ "wheelbase": 2.68,
+ "track": 1.7,
+ "cgHeight": 0.4,
+ "frontWeight": 0.43,
+ "wheelRadius": 0.35,
+ "wheelWidth": 0.32,
+ "dragCd": 0.33,
+ "frontalArea": 1.95,
+ "downforceCl": 0.85,
+ "torque": [
+  [
+   0,
+   468.0
+  ],
+  [
+   1548,
+   624.0
+  ],
+  [
+   3010,
+   741.0
+  ],
+  [
+   4472,
+   780
+  ],
+  [
+   6020,
+   764.4
+  ],
+  [
+   7310,
+   686.4
+  ],
+  [
+   8600,
+   577.2
+  ]
+ ],
+ "redlineRpm": 8600,
+ "idleRpm": 850,
+ "launchRpm": 3200,
+ "engineInertia": 0.14,
+ "cylinders": 10,
+ "electric": false,
+ "shiftUpRpm": 8256,
+ "shiftDownRpm": 3096,
+ "shiftTime": 0.05,
+ "driveEfficiency": 0.9,
+ "gears": [
+  3.0,
+  2.1,
+  1.6,
+  1.28,
+  1.05,
+  0.87,
+  0.72
+ ],
+ "finalDrive": 3.4,
+ "reverseRatio": 2.8499999999999996,
+ "tyreMu": 1.36,
+ "brakeTorque": 12800,
+ "brakeFrontBias": 0.66,
+ "handbrakeTorque": 3200,
+ "springRate": 82000,
+ "dampingRatio": 0.6,
+ "antiRoll": 0.3,
+ "suspensionTravel": 0.1,
+ "maxSteerDeg": 35,
+ "target": {
+  "zeroTo100": 2.7,
+  "brake100": 29.5,
+  "topSpeed": 345,
+  "lateralG": 1.28
+ },
+ "rearSplit": 0.68
+}

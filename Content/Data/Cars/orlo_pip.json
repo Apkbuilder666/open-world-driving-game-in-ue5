@@ -1,0 +1,90 @@
+{
+ "id": "orlo_pip",
+ "maker": "Orlo",
+ "name": "Pip",
+ "class": "City",
+ "price": 9000,
+ "blurb": "Small, light, cheerful. Learns the city before you do.",
+ "drive": "FWD",
+ "mass": 1050,
+ "length": 3.72,
+ "width": 1.68,
+ "height": 1.47,
+ "wheelbase": 2.4,
+ "track": 1.46,
+ "cgHeight": 0.53,
+ "frontWeight": 0.62,
+ "wheelRadius": 0.295,
+ "wheelWidth": 0.185,
+ "dragCd": 0.33,
+ "frontalArea": 2.05,
+ "downforceCl": 0.02,
+ "torque": [
+  [
+   0,
+   71.5
+  ],
+  [
+   960,
+   88.4
+  ],
+  [
+   2240,
+   111.8
+  ],
+  [
+   3520,
+   126.1
+  ],
+  [
+   4352,
+   130
+  ],
+  [
+   5248,
+   123.5
+  ],
+  [
+   6016,
+   109.2
+  ],
+  [
+   6400,
+   96.2
+  ]
+ ],
+ "redlineRpm": 6400,
+ "idleRpm": 850,
+ "launchRpm": 2600,
+ "engineInertia": 0.1,
+ "cylinders": 3,
+ "electric": false,
+ "shiftUpRpm": 6144,
+ "shiftDownRpm": 2304,
+ "shiftTime": 0.18,
+ "driveEfficiency": 0.88,
+ "gears": [
+  3.7,
+  2.05,
+  1.39,
+  1.03,
+  0.82
+ ],
+ "finalDrive": 4.05,
+ "reverseRatio": 3.515,
+ "tyreMu": 0.97,
+ "brakeTorque": 5200,
+ "brakeFrontBias": 0.66,
+ "handbrakeTorque": 3200,
+ "springRate": 27000,
+ "dampingRatio": 0.5,
+ "antiRoll": 0.3,
+ "suspensionTravel": 0.1,
+ "maxSteerDeg": 39,
+ "target": {
+  "zeroTo100": 11.0,
+  "brake100": 41,
+  "topSpeed": 182,
+  "lateralG": 0.86
+ }
+}

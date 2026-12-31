@@ -1,0 +1,91 @@
+{
+ "id": "orlo_skirr",
+ "maker": "Orlo",
+ "name": "Skirr",
+ "class": "Hot Hatch",
+ "price": 26000,
+ "blurb": "A Pip that went to the gym. Tugs at the wheel and loves it.",
+ "drive": "FWD",
+ "mass": 1290,
+ "length": 4.08,
+ "width": 1.8,
+ "height": 1.43,
+ "wheelbase": 2.55,
+ "track": 1.55,
+ "cgHeight": 0.5,
+ "frontWeight": 0.61,
+ "wheelRadius": 0.325,
+ "wheelWidth": 0.235,
+ "dragCd": 0.33,
+ "frontalArea": 2.15,
+ "downforceCl": 0.08,
+ "torque": [
+  [
+   0,
+   132.0
+  ],
+  [
+   1224,
+   204.6
+  ],
+  [
+   1904,
+   310.2
+  ],
+  [
+   2584,
+   330
+  ],
+  [
+   4216,
+   330
+  ],
+  [
+   5304,
+   297.0
+  ],
+  [
+   6256,
+   244.2
+  ],
+  [
+   6800,
+   204.6
+  ]
+ ],
+ "redlineRpm": 6800,
+ "idleRpm": 850,
+ "launchRpm": 2300,
+ "engineInertia": 0.16,
+ "cylinders": 4,
+ "electric": false,
+ "shiftUpRpm": 6528,
+ "shiftDownRpm": 2448,
+ "shiftTime": 0.18,
+ "driveEfficiency": 0.88,
+ "gears": [
+  3.4,
+  2.1,
+  1.5,
+  1.15,
+  0.92,
+  0.76
+ ],
+ "finalDrive": 3.75,
+ "reverseRatio": 3.23,
+ "tyreMu": 1.1,
+ "brakeTorque": 7600,
+ "brakeFrontBias": 0.66,
+ "handbrakeTorque": 3200,
+ "springRate": 40000,
+ "dampingRatio": 0.5,
+ "antiRoll": 0.3,
+ "suspensionTravel": 0.1,
+ "maxSteerDeg": 37,
+ "target": {
+  "zeroTo100": 6.3,
+  "brake100": 36.5,
+  "topSpeed": 245,
+  "lateralG": 0.98
+ }
+}

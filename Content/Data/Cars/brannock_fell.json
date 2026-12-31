@@ -1,0 +1,92 @@
+{
+ "id": "brannock_fell",
+ "maker": "Brannock",
+ "name": "Fell",
+ "class": "SUV",
+ "price": 45000,
+ "blurb": "Family wagon on stilts with a surprising turn of speed.",
+ "drive": "AWD",
+ "mass": 1950,
+ "length": 4.78,
+ "width": 1.94,
+ "height": 1.68,
+ "wheelbase": 2.86,
+ "track": 1.64,
+ "cgHeight": 0.64,
+ "frontWeight": 0.54,
+ "wheelRadius": 0.37,
+ "wheelWidth": 0.255,
+ "dragCd": 0.34,
+ "frontalArea": 2.7,
+ "downforceCl": 0.04,
+ "torque": [
+  [
+   0,
+   192.0
+  ],
+  [
+   1152,
+   297.6
+  ],
+  [
+   1792,
+   451.2
+  ],
+  [
+   2432,
+   480
+  ],
+  [
+   3968,
+   480
+  ],
+  [
+   4992,
+   432.0
+  ],
+  [
+   5888,
+   355.2
+  ],
+  [
+   6400,
+   297.6
+  ]
+ ],
+ "redlineRpm": 6400,
+ "idleRpm": 850,
+ "launchRpm": 2000,
+ "engineInertia": 0.2,
+ "cylinders": 6,
+ "electric": false,
+ "shiftUpRpm": 6144,
+ "shiftDownRpm": 2304,
+ "shiftTime": 0.18,
+ "driveEfficiency": 0.88,
+ "gears": [
+  4.0,
+  2.5,
+  1.7,
+  1.28,
+  1.0,
+  0.78
+ ],
+ "finalDrive": 3.35,
+ "reverseRatio": 3.8,
+ "tyreMu": 1.02,
+ "brakeTorque": 11200,
+ "brakeFrontBias": 0.66,
+ "handbrakeTorque": 3200,
+ "springRate": 56000,
+ "dampingRatio": 0.5,
+ "antiRoll": 0.4,
+ "suspensionTravel": 0.14,
+ "maxSteerDeg": 35,
+ "target": {
+  "zeroTo100": 6.1,
+  "brake100": 39.5,
+  "topSpeed": 235,
+  "lateralG": 0.87
+ },
+ "rearSplit": 0.58
+}
