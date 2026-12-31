@@ -91,7 +91,7 @@ def gameplay(net):
     ix = {n["name"]: i for i, n in enumerate(net["nodes"])}; g = lambda i, j: ix[f"grid_{i}_{j}"]
     col = lambda i, a, b: [g(i, j) for j in (range(a, b + 1) if a < b else range(a, b - 1, -1))]; row = lambda j, a, b: [g(i, j) for i in (range(a, b + 1) if a < b else range(a, b - 1, -1))]
     races = [
-        dict(id="grid_circuit", name="Grid Circuit", kind="circuit", laps=3, reward=6000, rivals=7, nodes=col(3, 0, 4) + row(4, 3, 5)[1:] + col(5, 4, 1)[1:] + row(1, 5, 3)[1:] + [g(3, 0)]),
+        dict(id="grid_circuit", name="Grid Circuit", kind="circuit", laps=3, reward=6000, rivals=7, nodes=col(3, 0, 4) + row(4, 3, 5)[1:] + col(5, 4, 0)[1:] + row(0, 5, 3)[1:]),
         dict(id="harbour_dash", name="Harbour Dash", kind="sprint", laps=1, reward=4500, rivals=7, nodes=[g(0, 0), g(0, 1), ix["south_quay"], ix["coast_gate"], ix["cove"], ix["quarry_turn"], ix["north_cape"]]),
         dict(id="summit_run", name="Summit Run", kind="sprint", laps=1, reward=7500, rivals=5, nodes=[g(5, 6), ix["mill"], ix["summit"], ix["saddle"], ix["north_cape"]]),
         dict(id="quarry_cut", name="Quarry Cut", kind="sprint", laps=1, reward=5500, rivals=5, nodes=[ix["mill"], ix["orchard"], ix["quarry_turn"], ix["cove"], g(6, 2)]),
