@@ -312,7 +312,7 @@ void ASaltCarPawn::UpdateVisuals(float Dt)
 	const USaltWorldSubsystem* W = USaltWorldSubsystem::Get(this);
 	const float Night = W ? static_cast<float>(W->Sky.Sun().LampLevel) : 0.f;
 	const bool bLights = Night > 0.25f || (W && W->Sky.Now.Rain > 0.3);
-	for (USpotLightComponent* L : Headlights) { L->SetVisibility(bLights); L->SetIntensity(bLights ? 26000.f : 0.f); }
+	for (USpotLightComponent* L : Headlights) { L->SetVisibility(bLights); L->SetIntensity(bLights ? 350.f : 0.f); }
 	SetScalar(TEXT("Headlight"), bLights ? 1.f : 0.15f);
 	SetScalar(TEXT("Brakelight"), Movement->GetBrakeInput() > 0.05f ? 1.f : (bLights ? 0.22f : 0.f));
 	SetScalar(TEXT("Reverselight"), Gear() < 0 ? 1.f : 0.f);

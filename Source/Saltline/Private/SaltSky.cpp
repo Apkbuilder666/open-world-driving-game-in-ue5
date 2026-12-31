@@ -58,7 +58,7 @@ ASaltSky::ASaltSky()
 void ASaltSky::BeginPlay()
 {
 	Super::BeginPlay();
-	if (UMaterialInterface* M = Salt::Load<UMaterialInterface>(TEXT("/Engine/EngineSky/VolumetricClouds/m_SimpleVolumetricCloud_Inst.m_SimpleVolumetricCloud_Inst"))) { CloudMid = UMaterialInstanceDynamic::Create(M, this); Clouds->SetMaterial(CloudMid); }
+	if (UMaterialInterface* M = Salt::Load<UMaterialInterface>(TEXT("/Game/Materials/M_Cloud.M_Cloud"))) { CloudMid = UMaterialInstanceDynamic::Create(M, this); Clouds->SetMaterial(CloudMid); }
 	if (UStaticMesh* Shell = Salt::Load<UStaticMesh>(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"))) { RainShell->SetStaticMesh(Shell); RainShell->SetWorldScale3D(FVector(5.0, 5.0, 12.0)); }
 	if (UMaterialInterface* M = Salt::Load<UMaterialInterface>(TEXT("/Game/Materials/M_Rain.M_Rain"))) { RainMid = UMaterialInstanceDynamic::Create(M, this); RainShell->SetMaterial(0, RainMid); }
 
@@ -109,7 +109,7 @@ void ASaltSky::Tick(float Dt)
 	Moon->SetIntensity(MoonLux * Night * L.SunScale); Moon->SetVisibility(Night > 0.05f);
 	Sun->SetCastShadows(Up > 0.02f); Moon->SetCastShadows(Up <= 0.02f);          // one shadowed directional light at a time
 	Fog->SetFogDensity(static_cast<float>(L.Fog)); Fog->SetVolumetricFogScatteringDistribution(0.35f);
-	if (CloudMid) { CloudMid->SetScalarParameterValue(TEXT("CloudCoverage"), static_cast<float>(L.Cloud)); }
+	if (CloudMid) { CloudMid->SetScalarParameterValue(TEXT("Coverage"), static_cast<float>(L.Cloud)); }
 
 	FPostProcessSettings& P = Post->Settings;
 	const FVector2D Ev = FMath::Lerp(NightEv, DayEv, static_cast<double>(Up));

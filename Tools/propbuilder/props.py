@@ -83,6 +83,19 @@ def tree(kind, seed):
         return P.prims() + [leaf_prim(np.array(V), np.array(F), np.array(C, np.uint8), np.array([.9, 0, h - 2.5]), "M_Leaf")]
     c = np.array([(0, 0, .45), (.45, .1, .38), (-.3, .4, .40), (-.1, -.45, .36)]); V, F, C, _ = leaves(c, np.array([.55, .45, .45, .42]), 520, .11, rng); return [leaf_prim(V, F, C, np.array([0, 0, 0]), "M_Leaf")]
 
+def tuft(seed, flower=False):
+    """Clump of grass blades for the PCG verges; one material, no masks."""
+    rng = np.random.default_rng(seed); V, F, C = [], [], []
+    for _ in range(26 if not flower else 14):
+        a, r = rng.uniform(0, 6.28), rng.uniform(0, .20); b = np.array([np.cos(a) * r, np.sin(a) * r, -.03]); h = rng.uniform(.22, .48); ln = rng.uniform(.05, .22); d = np.array([np.cos(a), np.sin(a), 0]); s = np.array([-d[1], d[0], 0]) * rng.uniform(.008, .014); k = len(V)
+        V += [b - s, b + s, b + d * ln * .35 + s * .8 + [0, 0, h * .6], b + d * ln + [0, 0, h]]; F += [[k, k + 1, k + 2], [k, k + 2, k + 3], [k + 2, k + 1, k], [k + 3, k + 2, k]]; g = int(rng.uniform(30, 220)); C += [[0, g, 0, 255], [0, g, 0, 255], [120, g, 0, 255], [255, g, 0, 255]]
+    out = [leaf_prim(np.array(V), np.array(F), np.array(C, np.uint8), np.array([0, 0, -.6]), "M_Leaf")]
+    if flower:
+        P = Parts(); m = trimesh.creation.icosphere(1)
+        for _ in range(6): P.add("M_Flower", m.vertices * [.028, .028, .016] + [rng.uniform(-.2, .2), rng.uniform(-.2, .2), rng.uniform(.3, .5)], m.faces, 60)
+        out += P.prims()
+    return out
+
 def rock(seed):
     rng = np.random.default_rng(seed); m = trimesh.creation.icosphere(4); v = m.vertices.copy(); d = np.zeros(len(v))
     for k in range(9): a = rng.normal(size=3); a /= np.linalg.norm(a); d = np.minimum(d, 0) if False else d; s = v @ a; lim = rng.uniform(.55, .85); v = v - np.outer(np.maximum(v @ a - lim, 0) * .92, a)
@@ -112,10 +125,10 @@ def furniture(n):
     return P.prims()
 
 def pedestrian(seed):
-    """Walk cycle lives in the material: vertex colour R marks limb swing (128 = none), G the lever arm below the joint."""
+    """Walk cycle lives in the material: vertex colour R is the swing direction, B marks limbs, G is the lever arm below the joint."""
     rng = np.random.default_rng(seed); P = {}; hgt = [1.0, .95, 1.04, .98][seed % 4]
     def add(mat, v, f, swing, joint):
-        pr = shade(np.asarray(v, float) * hgt, np.asarray(f), 60); c = np.zeros((len(pr[0]), 4), np.uint8); c[:, 0] = 128 + swing * 100; c[:, 1] = np.clip((joint * hgt - pr[0][:, 2]) * 220, 0, 255) if swing else 0; c[:, 3] = 255; P.setdefault(mat, []).append((*pr, c))
+        pr = shade(np.asarray(v, float) * hgt, np.asarray(f), 60); c = np.zeros((len(pr[0]), 4), np.uint8); c[:, 0] = 255 if swing > 0 else 0; c[:, 2] = 255 if swing else 0; c[:, 1] = np.clip((joint * hgt - pr[0][:, 2]) * 220, 0, 255) if swing else 0; c[:, 3] = 255; P.setdefault(mat, []).append((*pr, c))
     fem = seed % 2; top = "M_PedTop"; leg = "M_PedLegs"
     v, f = tube([(0, 0, .86), (0, 0, 1.05), (.01, 0, 1.28), (.0, 0, 1.42), (0, 0, 1.47)], [.145, .135 - .015 * fem, .175 - .02 * fem, .14, .06], 14); v = v * [.68, 1.12, 1]; add(top, v, f, 0, 0); v, f = tube([(0, 0, 1.44), (0, 0, 1.54)], .05, 10); add("M_PedSkin", v, f, 0, 0); m = trimesh.creation.icosphere(3); add("M_PedSkin", m.vertices * [.098, .082, .122] + [.012, 0, 1.63], m.faces, 0, 0); hv = m.vertices * [.112, .096, .115] + [-.012, 0, 1.665]; keep = (m.vertices[m.faces].mean(1) @ np.array([.75, 0, -1.0])) < .32; add("M_PedHair", hv, m.faces[keep], 0, 0)
     for s in (1, -1): v, f = tube([(0, s * .085, .90), (.01, s * .085, .50), (0, s * .085, .09)], [.085, .060, .045], 10); add(leg, v, f, s, .90); v, f = box((.05, s * .085, .045), (.27, .095, .09), .03); add("M_PedShoes", v, f, s, .90); v, f = tube([(0, s * .205, 1.40), (-.01, s * .235, 1.14), (.03, s * .235, .90)], [.052, .042, .034], 8); add(top, v, f, -s, 1.40); add("M_PedSkin", m.vertices * [.040, .028, .055] + [.035, s * .235, .85], m.faces, -s, 1.40)
@@ -126,6 +139,6 @@ def pedestrian(seed):
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True); tot = {}
     J = {f"{n}": (lambda n=n, i=i: building(n, i)) for i, n in enumerate(BUILDINGS)}; J.update({n: (lambda n=n: furniture(n)) for n in "lamp_city lamp_road signal guardrail marker_post chevron bench bin hydrant planter lighthouse gate arrow".split()})
-    J.update(tree_oak=lambda: tree("oak", 1), tree_street=lambda: tree("street", 2), tree_pine=lambda: tree("pine", 3), tree_palm=lambda: tree("palm", 4), bush=lambda: tree("bush", 5), rock=lambda: rock(6)); J.update({f"ped_{i}": (lambda i=i: pedestrian(i)) for i in range(4)})
+    J.update(tree_oak=lambda: tree("oak", 1), tree_street=lambda: tree("street", 2), tree_pine=lambda: tree("pine", 3), tree_palm=lambda: tree("palm", 4), bush=lambda: tree("bush", 5), rock=lambda: rock(6), tuft_a=lambda: tuft(7), tuft_b=lambda: tuft(8), tuft_c=lambda: tuft(9, True)); J.update({f"ped_{i}": (lambda i=i: pedestrian(i)) for i in range(4)})
     for n, fn in J.items(): p = fn(); write_glb(OUT / f"SM_{n}.glb", p, f"SM_{n}"); tot[n] = sum(len(x["f"]) for x in p)
     print(len(tot), "props;", " ".join(f"{k}:{v}" for k, v in tot.items()))

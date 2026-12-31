@@ -22,9 +22,10 @@ public:
 	virtual void BeginPlay() override;
 	virtual void Tick(float Dt) override;
 
+	/** Light levels share one scale on which the noon sun is 9 lux, not 100,000. Street lamps give about 0.4 lux at the kerb. */
 	UPROPERTY(EditAnywhere, Category = "Light") float SunLux = 9.f;
-	UPROPERTY(EditAnywhere, Category = "Light") float MoonLux = 0.10f;
-	UPROPERTY(EditAnywhere, Category = "Light") float LampCandela = 900.f;
+	UPROPERTY(EditAnywhere, Category = "Light") float MoonLux = 0.045f;
+	UPROPERTY(EditAnywhere, Category = "Light") float LampCandela = 18.f;
 	/** Real lights near the camera. Every other lamp is emissive only. */
 	UPROPERTY(EditAnywhere, Category = "Light", meta = (ClampMin = "0", ClampMax = "64")) int32 LampPool = 20;
 	/** Exposure limits (EV100) by day and by night. A narrow range stops the picture pumping. */

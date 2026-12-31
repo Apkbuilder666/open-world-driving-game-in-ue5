@@ -11,7 +11,6 @@
 #include "MetasoundPrimitives.h"
 #include "MetasoundSource.h"
 #include "MetasoundVertex.h"
-#include "Misc/EngineVersionComparison.h"
 #include "SaltCore.h"
 #include "SaltSettings.h"
 #include "Sound/SoundAttenuation.h"
@@ -122,7 +121,7 @@ private:
 	dc::EngineSynth Synth;
 };
 
-#if UE_VERSION_OLDER_THAN(5, 7, 0)
+#if !__has_include("MetasoundFrontendModuleRegistrationMacros.h")
 class FSaltEngineNode : public FNodeFacade
 {
 public:
@@ -131,7 +130,7 @@ public:
 #else
 using FSaltEngineNode = TNodeFacade<FSaltEngineOperator>;
 #endif
-METASOUND_REGISTER_NODE(FSaltEngineNode);
+METASOUND_REGISTER_NODE(FSaltEngineNode)
 }
 #undef LOCTEXT_NAMESPACE
 

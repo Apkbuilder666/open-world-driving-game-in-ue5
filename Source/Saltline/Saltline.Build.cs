@@ -10,8 +10,10 @@ public class Saltline : ModuleRules
 		});
 		PrivateDependencyModuleNames.AddRange(new string[] {
 			"Slate", "SlateCore", "RHI", "RenderCore", "MassEntity",
-			"AudioMixer", "SignalProcessing", "MetasoundEngine", "MetasoundFrontend", "MetasoundGraphCore"
+			"AudioMixer", "SignalProcessing", "MetasoundEngine", "MetasoundFrontend", "MetasoundGraphCore", "PCG"
 		});
+		PrivateDefinitions.Add("METASOUND_PLUGIN=Saltline");
+		PrivateDefinitions.Add("METASOUND_MODULE=Saltline");
 		// Content/Data is staged by DirectoriesToAlwaysStageAsUFS in DefaultGame.ini.
 	}
 }
