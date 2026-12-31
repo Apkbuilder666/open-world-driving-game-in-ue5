@@ -71,13 +71,20 @@ def place(net, sf, H, sample, seed=11):
             e = edges[k]; s = e["s"][-1] - e["trimB"] if end else e["trimA"]; q = int(np.interp(s, e["s"], np.arange(len(e["s"])))); t = e["t"][q] * (1 if end else -1); r = np.array([-t[1], t[0]])
             c = e["xy"][q]; p = c + r * (e["hw"] + .75) - t * .4; z, reg = sample(p[None])
             z0 = z[0] if np.isfinite(z[0]) else n["z"] + .15; put("signal", p, z0, yaw_of(-t)); inst["signal"][-1] += [i, m]
+    # Courtyards behind the frontages.
+    for pk in sf["pads"]:
+        y = pk.buffer(-20)
+        if y.is_empty: continue
+        x0, y0, x1, y1 = y.bounds
+        for p in rng.uniform((x0, y0), (x1, y1), (int(y.area / 55), 2)):
+            if y.contains(Point(p)) and clear(p, 2.5): z, _ = sample(p[None]); put(rng.choice(["tree_oak", "tree_street", "bush", "bench"], p=[.30, .28, .36, .06]), p, z[0], rng.uniform(0, 360), rng.uniform(.75, 1.1))
     # Park and countryside.
     for pk in sf["parks"]:
         x0, y0, x1, y1 = pk.bounds
         for p in rng.uniform((x0, y0), (x1, y1), (520, 2)):
             if pk.buffer(-5).contains(Point(p)): z, _ = sample(p[None]); put(rng.choice(["tree_oak", "tree_oak", "bush", "tree_street", "planter"], p=[.38, .2, .3, .1, .02]), p, z[0], rng.uniform(0, 360), rng.uniform(.75, 1.2))
-    P = rng.uniform(-990, 990, (60000, 2)); _, _, over, j = sf["field"].query(P, 8); gx, gy = np.gradient(H, STEP); ij = np.clip(np.round((P + HALF) / STEP).astype(int), 0, H.shape[0] - 1); fu = (P + HALF) / STEP; i0 = np.clip(fu.astype(int), 0, H.shape[0] - 2); a, b = (fu - i0).T; i, k_ = i0.T; z = np.where(a + b <= 1, H[i, k_] + a * (H[i + 1, k_] - H[i, k_]) + b * (H[i, k_ + 1] - H[i, k_]), H[i + 1, k_ + 1] + (1 - a) * (H[i, k_ + 1] - H[i + 1, k_ + 1]) + (1 - b) * (H[i + 1, k_] - H[i + 1, k_ + 1])); sl = np.hypot(gx, gy)[ij[:, 0], ij[:, 1]]
-    _, reg = sample(P); den = np.clip(.42 + .42 * fbm(P[:, 0], P[:, 1], 9, 3, 1 / 160), 0.03, 1); ok = (reg < 0) & (over > 7) & (z > 3.2) & (sl < .75) & (rng.random(len(P)) < den * .42)
+    P = rng.uniform(-990, 990, (110000, 2)); _, _, over, j = sf["field"].query(P, 8); gx, gy = np.gradient(H, STEP); ij = np.clip(np.round((P + HALF) / STEP).astype(int), 0, H.shape[0] - 1); fu = (P + HALF) / STEP; i0 = np.clip(fu.astype(int), 0, H.shape[0] - 2); a, b = (fu - i0).T; i, k_ = i0.T; z = np.where(a + b <= 1, H[i, k_] + a * (H[i + 1, k_] - H[i, k_]) + b * (H[i, k_ + 1] - H[i, k_]), H[i + 1, k_ + 1] + (1 - a) * (H[i, k_ + 1] - H[i + 1, k_ + 1]) + (1 - b) * (H[i + 1, k_] - H[i + 1, k_ + 1])); sl = np.hypot(gx, gy)[ij[:, 0], ij[:, 1]]
+    _, reg = sample(P); den = np.clip(.42 + .42 * fbm(P[:, 0], P[:, 1], 9, 3, 1 / 160), 0.03, 1); ok = (reg < 0) & (over > 7) & (z > 3.2) & (sl < .75) & (rng.random(len(P)) < den * .46)
     dry = P[:, 1] - np.array([coast_y(x) for x in P[:, 0]]) < 95
     for p, zz, s, c in zip(P[ok], z[ok], sl[ok], dry[ok]):
         if c: n = rng.choice(["tree_palm", "bush", "rock"], p=[.4, .45, .15])

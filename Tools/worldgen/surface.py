@@ -1,8 +1,12 @@
 """Roads, kerbs, pavements, verges and block pads as ONE Delaunay sheet split by region, so junctions cannot leave holes."""
 import numpy as np, shapely
+import bpy  # noqa: F401  (loads mathutils; Blender's constrained Delaunay keeps every outline as a mesh edge)
+from mathutils.geometry import delaunay_2d_cdt
+from trimesh import Trimesh
+from trimesh.ray.ray_pyembree import RayMeshIntersector
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union, polygonize
-from scipy.spatial import Delaunay, cKDTree
+from scipy.spatial import cKDTree
 from scipy.interpolate import LinearNDInterpolator
 from layout import TYPES, RoadField
 
@@ -24,35 +28,36 @@ def build_surface(net):
     for f in faces:
         for p in polys(f.difference(walk).difference(way).buffer(-.02)):
             if p.area > 60: (parks if p.area > 30000 else pads).append(p)
-    pad_u, park_u = unary_union(pads), unary_union(parks)
+    yard = unary_union([p.buffer(-17.5).buffer(-2).buffer(2) for p in pads]); pad_u, park_u = unary_union(pads).difference(yard), unary_union(parks + [yard])
     kerb = way.buffer(.28).difference(way).intersection(walk)
-    verge = buf(rural, side).difference(way).difference(walk).simplify(.03); core = unary_union([way, walk, verge, pad_u.buffer(.03), park_u.buffer(.03)])
-    reg = dict(road=way.difference(grav), gravel_road=grav, kerb=kerb, sidewalk=walk.difference(way).difference(kerb), pad=pad_u.buffer(.03), park=park_u.buffer(.03), verge=verge)
+    verge = buf(rural, side).difference(way).difference(walk).simplify(.03); core = unary_union([way, walk, verge, pad_u.buffer(.04), park_u.buffer(.04)])
+    reg = dict(road=way.difference(grav), gravel_road=grav, kerb=kerb, sidewalk=walk.difference(way).difference(kerb), pad=pad_u, park=park_u, verge=verge)
     reg["bank"] = core.buffer(4.0).difference(core)
 
     # Points: region outlines first, then interior rows that carry camber and crown.
-    B = []
+    ring = []
     for g in reg.values():
         for p in polys(g):
-            for ring in [p.exterior, *p.interiors]: B.append(np.asarray(shapely.segmentize(ring, 2.2).coords)[:-1])
-    B = np.vstack(B); I = []
+            for r_ in [p.exterior, *p.interiors]: ring.append(np.asarray(shapely.segmentize(r_, 2.2).coords)[:-1])
+    n = np.array([len(r_) for r_ in ring]); B = np.vstack(ring); o = np.r_[0, np.cumsum(n)]; Eg = np.vstack([np.c_[np.arange(o[k], o[k + 1]), np.r_[np.arange(o[k] + 1, o[k + 1]), o[k]]] for k in range(len(n))]); I = []
     for e in edges:
         t = e["xy"][::2]; r = np.stack([-e["t"][::2, 1], e["t"][::2, 0]], 1)
-        for f in (-.98, -.72, -.36, 0, .36, .72, .98): I.append(t + r * f * e["hw"])
+        for f in (-.88, -.6, -.3, 0, .3, .6, .88): I.append(t + r * f * e["hw"])
     g = np.stack(np.meshgrid(np.arange(-1000, 1000, 7.), np.arange(-1000, 1000, 7.), indexing="ij"), -1).reshape(-1, 2) + .37
     for u in (reg["pad"], reg["park"]): shapely.prepare(u); I.append(g[shapely.contains_xy(u, g)])
     I = np.vstack(I)
     def thin(P, r):
         q = np.round(P / r).astype(np.int64); _, i = np.unique(q, axis=0, return_index=True); return P[np.sort(i)]
-    B = thin(B, .06); d, _ = cKDTree(B).query(I); I = I[d > .5]; P = np.vstack([B, thin(I, .4)])
-    P = P[(np.abs(P) < 1000).all(1)]
-    tri = Delaunay(P); F = tri.simplices; C = P[F].mean(1); u, w = P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]; area = np.abs(u[:, 0] * w[:, 1] - u[:, 1] * w[:, 0]) * .5
+    q, inv = np.unique(np.round(B, 2), axis=0, return_inverse=True); inv = inv.ravel(); Eg = np.unique(np.sort(inv[Eg], 1), axis=0); Eg = Eg[Eg[:, 0] != Eg[:, 1]]; d, _ = cKDTree(q).query(I); I = thin(I[d > .45], .4); I = I[(np.abs(I) < 1000).all(1)]
+    P, _, F, *_ = delaunay_2d_cdt(np.vstack([q, I]).tolist(), Eg.tolist(), [], 0, 1e-4); P = np.array(P); F = np.array([f for f in F if len(f) == 3])
+    u, w = P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]; area = np.abs(u[:, 0] * w[:, 1] - u[:, 1] * w[:, 0]) * .5; F = F[area > 1e-6]; area = area[area > 1e-6]; C = P[F].mean(1)
+    side_ = np.sort(np.stack([F[:, [1, 2]], F[:, [2, 0]], F[:, [0, 1]]], 1).reshape(-1, 2), 1); key = side_[:, 0].astype(np.int64) * len(P) + side_[:, 1]; so = np.argsort(key, kind="stable"); same = np.where(np.diff(key[so]) == 0)[0]; nbr = np.full(len(key), -1); nbr[so[same]] = so[same + 1] // 3; nbr[so[same + 1]] = so[same] // 3; nbr = nbr.reshape(-1, 3)
     lab = np.full(len(F), -1)
     for k in range(len(REGIONS) - 1, -1, -1):
         u = reg[REGIONS[k]]; shapely.prepare(u); lab[shapely.contains_xy(u, C)] = k
     # Slivers on a shared outline can fall between regions; give them to a labelled neighbour.
     for _ in range(4):
-        near = tri.neighbors; hole = np.where((lab < 0) & (area < .6))[0]
+        near = nbr; hole = np.where((lab < 0) & (area < .6))[0]
         for t in hole:
             nb = [lab[q] for q in near[t] if q >= 0 and lab[q] >= 0]
             if len(nb) >= 2: lab[t] = max(set(nb), key=nb.count)
@@ -68,17 +73,22 @@ def build_surface(net):
     # Split by region, then wall every seam where two regions disagree in height (kerb faces and the like).
     walls = []; E = {}
     for a, b in ((0, 1), (1, 2), (2, 0)):
-        opp = {0: 2, 1: 0, 2: 1}[a]; nb = tri.neighbors[:, opp]; m = (nb >= 0) & (np.arange(len(F)) < nb); m &= (lab >= 0) & (np.where(nb >= 0, lab[nb], -1) >= 0) & (lab != np.where(nb >= 0, lab[nb], -1))
+        opp = {0: 2, 1: 0, 2: 1}[a]; nb = nbr[:, opp]; m = (nb >= 0) & (np.arange(len(F)) < nb); m &= (lab >= 0) & (np.where(nb >= 0, lab[nb], -1) >= 0) & (lab != np.where(nb >= 0, lab[nb], -1))
         t = np.where(m)[0]; p, q = F[t, a], F[t, b]; la, lb = lab[t], lab[nb[t]]
         gap = np.maximum(np.abs(Z[la, p] - Z[lb, p]), np.abs(Z[la, q] - Z[lb, q])) > .002; walls.append(np.stack([p[gap], q[gap], la[gap], lb[gap]], 1))
-    return dict(P=P, F=F, lab=lab, Z=Z, walls=np.vstack(walls), field=field, lat=lat, over=over, j=j, tri=tri, reg=reg, pads=pads, parks=parks, faces=faces, way=way, walk=walk)
+    return dict(P=P, F=F, lab=lab, Z=Z, walls=np.vstack(walls), field=field, lat=lat, over=over, j=j, reg=reg, pads=pads, parks=parks, faces=faces, way=way, walk=walk)
 
 def height_sampler(sf):
     """Exact height of the triangulated sheet (what a wheel touches), by barycentric lookup."""
-    T = sf["tri"].transform; F, lab, Z = sf["F"], sf["lab"], sf["Z"]
+    F, lab, Z, P = sf["F"], sf["lab"], sf["Z"], sf["P"]; on = np.where(lab >= 0)[0]; rt = RayMeshIntersector(Trimesh(np.c_[P, np.zeros(len(P))], F[on], process=False))
     def f(p):
-        p = np.asarray(p, float); s = sf["tri"].find_simplex(p); ok = (s >= 0); r = np.full(len(p), np.nan); k = np.where(ok, lab[s], -1); ok &= k >= 0
-        t = s[ok]; b = np.einsum("nij,nj->ni", T[t, :2], p[ok] - T[t, 2]); w = np.c_[b, 1 - b.sum(1)]; r[ok] = (Z[k[ok][:, None], F[t]] * w).sum(1); return r, k
+        p = np.asarray(p, float)[:, :2]; hit = np.full(len(p), -1)
+        for dx, dy in ((0, 0), (2e-3, 1e-3), (-1e-3, 2e-3), (-2e-3, -2e-3)):    # a ray exactly on a mesh edge can slip through; nudge it
+            m = np.where(hit < 0)[0]
+            if len(m): hit[m] = rt.intersects_first(np.c_[p[m] + [dx, dy], np.ones(len(m))], np.tile([0, 0, -1.], (len(m), 1)))
+        ok = hit >= 0; t = on[hit[ok]]; a, b, c = (P[F[t, k]] for k in range(3)); q = p[ok]; D = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
+        w1 = ((q[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (q[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])) / D; w2 = ((b[:, 0] - a[:, 0]) * (q[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (q[:, 0] - a[:, 0])) / D
+        k = np.full(len(p), -1); k[ok] = lab[t]; r = np.full(len(p), np.nan); r[ok] = Z[lab[t], F[t, 0]] * (1 - w1 - w2) + Z[lab[t], F[t, 1]] * w1 + Z[lab[t], F[t, 2]] * w2; return r, k
     return f
 
 def markings(net, sf):
