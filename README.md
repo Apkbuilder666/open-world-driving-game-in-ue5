@@ -10,6 +10,14 @@ This was written in a cloud container with **no GPU and no Unreal Engine**. What
 
 You need Unreal Engine 5.6 or newer, Visual Studio 2022 with the C++ game workload, and Git LFS.
 
+Get the project with Git, not GitHub's "Download ZIP" button, which can leave small text pointers in place of the meshes and textures:
+
+```powershell
+git lfs install
+git clone https://github.com/Apkbuilder666/open-world-driving-game-in-ue5.git
+cd open-world-driving-game-in-ue5
+```
+
 ```powershell
 .\Tools\check_machine.ps1     # compares this PC with the budget
 .\Tools\build.ps1             # compiles, then builds all assets and the map
