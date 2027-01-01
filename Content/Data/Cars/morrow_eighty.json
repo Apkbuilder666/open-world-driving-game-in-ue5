@@ -1,0 +1,90 @@
+{
+ "id": "morrow_eighty",
+ "maker": "Morrow",
+ "name": "Eighty",
+ "class": "Classic",
+ "price": 14000,
+ "blurb": "Boxy saloon from another decade. Slides politely.",
+ "drive": "RWD",
+ "mass": 1360,
+ "length": 4.62,
+ "width": 1.72,
+ "height": 1.4,
+ "wheelbase": 2.66,
+ "track": 1.46,
+ "cgHeight": 0.55,
+ "frontWeight": 0.54,
+ "wheelRadius": 0.31,
+ "wheelWidth": 0.205,
+ "dragCd": 0.42,
+ "frontalArea": 2.05,
+ "downforceCl": 0.0,
+ "torque": [
+  [
+   0,
+   112.8
+  ],
+  [
+   930,
+   139.4
+  ],
+  [
+   2170,
+   176.3
+  ],
+  [
+   3410,
+   198.8
+  ],
+  [
+   4216,
+   205
+  ],
+  [
+   5084,
+   194.8
+  ],
+  [
+   5828,
+   172.2
+  ],
+  [
+   6200,
+   151.7
+  ]
+ ],
+ "redlineRpm": 6200,
+ "idleRpm": 850,
+ "launchRpm": 2600,
+ "engineInertia": 0.16,
+ "cylinders": 4,
+ "electric": false,
+ "shiftUpRpm": 5952,
+ "shiftDownRpm": 2232,
+ "shiftTime": 0.32,
+ "driveEfficiency": 0.88,
+ "gears": [
+  3.75,
+  2.18,
+  1.42,
+  1.0,
+  0.82
+ ],
+ "finalDrive": 3.9,
+ "reverseRatio": 3.5625,
+ "tyreMu": 0.94,
+ "brakeTorque": 6200,
+ "brakeFrontBias": 0.66,
+ "handbrakeTorque": 3200,
+ "springRate": 30000,
+ "dampingRatio": 0.42,
+ "antiRoll": 0.3,
+ "suspensionTravel": 0.1,
+ "maxSteerDeg": 38,
+ "target": {
+  "zeroTo100": 9.3,
+  "brake100": 42.5,
+  "topSpeed": 192,
+  "lateralG": 0.84
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "id": "kestane_lido",
+ "maker": "Kestane",
+ "name": "Lido",
+ "class": "Roadster",
+ "price": 31000,
+ "blurb": "Open top, short wheelbase, no excuses.",
+ "drive": "RWD",
+ "mass": 1120,
+ "length": 3.96,
+ "width": 1.74,
+ "height": 1.24,
+ "wheelbase": 2.33,
+ "track": 1.5,
+ "cgHeight": 0.45,
+ "frontWeight": 0.51,
+ "wheelRadius": 0.31,
+ "wheelWidth": 0.215,
+ "dragCd": 0.36,
+ "frontalArea": 1.82,
+ "downforceCl": 0.05,
+ "torque": [
+  [
+   0,
+   123.8
+  ],
+  [
+   1140,
+   153.0
+  ],
+  [
+   2660,
+   193.5
+  ],
+  [
+   4180,
+   218.2
+  ],
+  [
+   5168,
+   225
+  ],
+  [
+   6232,
+   213.8
+  ],
+  [
+   7144,
+   189.0
+  ],
+  [
+   7600,
+   166.5
+  ]
+ ],
+ "redlineRpm": 7600,
+ "idleRpm": 850,
+ "launchRpm": 3400,
+ "engineInertia": 0.11,
+ "cylinders": 4,
+ "electric": false,
+ "shiftUpRpm": 7296,
+ "shiftDownRpm": 2736,
+ "shiftTime": 0.18,
+ "driveEfficiency": 0.88,
+ "gears": [
+  3.6,
+  2.15,
+  1.55,
+  1.2,
+  1.0,
+  0.83
+ ],
+ "finalDrive": 3.75,
+ "reverseRatio": 3.42,
+ "tyreMu": 1.06,
+ "brakeTorque": 6400,
+ "brakeFrontBias": 0.66,
+ "handbrakeTorque": 3200,
+ "springRate": 36000,
+ "dampingRatio": 0.5,
+ "antiRoll": 0.3,
+ "suspensionTravel": 0.1,
+ "maxSteerDeg": 37,
+ "target": {
+  "zeroTo100": 6.7,
+  "brake100": 37.5,
+  "topSpeed": 225,
+  "lateralG": 0.97
+ }
+}
