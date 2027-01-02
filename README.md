@@ -25,6 +25,17 @@ cd open-world-driving-game-in-ue5
 
 Then open `Saltline.uproject` and press Play. The map is `/Game/Maps/L_Island`.
 
+## Linux
+
+Download the Linux build of Unreal Engine 5.6 or newer from unrealengine.com/linux, unzip it, then:
+
+```bash
+UE=~/UnrealEngine ./Tools/build.sh
+UE=~/UnrealEngine ./Tools/build.sh play
+```
+
+`build.sh package` makes a standalone game and `build.sh test Handling` runs a pass test. This script has not been run against a real engine yet.
+
 ## Pass tests
 
 | Milestone | Command | What it checks |
